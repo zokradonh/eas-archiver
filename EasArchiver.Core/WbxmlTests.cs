@@ -77,6 +77,14 @@ public static class WbxmlTests
                       .Element(NsFolderHier + "DisplayName")?.Value == "RecipientInfo",
             ref pass, ref fail);
 
+        // ── AirSyncBase 16.0 tokens (meeting request with Location) ───────────
+        // <AirSyncBase:Location><AirSyncBase:DisplayName>A</AirSyncBase:DisplayName></AirSyncBase:Location>
+        Test("AirSyncBase: Location (page 17, 0x20) decodes",
+            "03016A00001160500341000101",
+            xml => xml.Name == XNamespace.Get("AirSyncBase:") + "Location"
+                && xml.Element(XNamespace.Get("AirSyncBase:") + "DisplayName")?.Value == "A",
+            ref pass, ref fail);
+
         // // ── Large response from file ─────────────────────────────────────────
         // var hexFile = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "biganswer.hex");
         // if (File.Exists(hexFile))
